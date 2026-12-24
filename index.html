@@ -27,6 +27,7 @@
   .ic{display:inline-block;vertical-align:-3px;margin:0 2px}
   .btn{display:block;width:100%;margin-top:18px;padding:16px 20px;border-radius:999px;background:#0b0b0d;color:#ffffff;font-size:17px;font-weight:600;text-decoration:none;text-align:center}
   .btn:active{opacity:.85}
+  .btn[hidden]{display:none}
   .nota{margin-top:14px;font-size:13.5px;color:#55555d;line-height:1.45}
   .acento{width:48px;height:6px;border-radius:999px;background:#b3c7ff;margin:0 auto 18px}
 </style>
@@ -45,7 +46,7 @@
       <li>Toca <strong>Agregar</strong>. El ícono de Finanzas aparece solo.</li>
     </ol>
   </section>
-  <a class="btn" id="abrir" href="https://cursor.com/canvas/store-32799654-43d9-41e2-9f40-f30461b8890c/0c1d488f-0f10-4ec0-af65-17a92e0c6f2a">Abrir Finanzas</a>
+  <a class="btn" id="abrir" hidden href="https://cursor.com/canvas/store-32799654-43d9-41e2-9f40-f30461b8890c/0c1d488f-0f10-4ec0-af65-17a92e0c6f2a">Abrir Finanzas</a>
   <p class="nota" id="nota">Desde el ícono de la pantalla de inicio, Finanzas se abre directo.</p>
 </main>
 <script>
@@ -54,6 +55,8 @@
   var desdeInicio = navigator.standalone === true ||
     (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   if (desdeInicio) {
+    document.getElementById("abrir").hidden = false;
+    document.getElementById("pasos").hidden = true;
     document.getElementById("nota").textContent = "Abriendo Finanzas… Si no se abre, toca el botón.";
     window.location.replace(destino);
   }
